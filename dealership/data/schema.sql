@@ -4,7 +4,6 @@ CREATE TABLE IF NOT EXISTS users (
     password_hash TEXT NOT NULL,
     role          TEXT NOT NULL CHECK (role IN ('customer', 'manager'))
 );
-
 CREATE TABLE IF NOT EXISTS cars (
     id     INTEGER PRIMARY KEY AUTOINCREMENT,
     make   TEXT NOT NULL,
@@ -14,7 +13,6 @@ CREATE TABLE IF NOT EXISTS cars (
     status TEXT NOT NULL DEFAULT 'available'
            CHECK (status IN ('available', 'reserved'))
 );
-
 CREATE TABLE IF NOT EXISTS reservations (
     id          INTEGER PRIMARY KEY AUTOINCREMENT,
     car_id      INTEGER NOT NULL REFERENCES cars (id),
@@ -22,8 +20,6 @@ CREATE TABLE IF NOT EXISTS reservations (
     status      TEXT NOT NULL DEFAULT 'pending'
                 CHECK (status IN ('pending', 'approved', 'rejected'))
 );
-
--- A customer and a car can each have only one active reservation.
 CREATE UNIQUE INDEX IF NOT EXISTS one_active_per_customer
     ON reservations (customer_id) WHERE status != 'rejected';
 CREATE UNIQUE INDEX IF NOT EXISTS one_active_per_car

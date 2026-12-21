@@ -14,12 +14,10 @@ from dealership.services import auth_service
 def create_app(config=None):
     app = Flask(__name__)
     app.config["DATABASE"] = os.environ.get("DATABASE", "dealership.db")
-    # Without SECRET_KEY set, a random key is used and tokens expire on restart.
     app.config["SECRET_KEY"] = os.environ.get("SECRET_KEY") or secrets.token_hex(32)
     if config:
         app.config.update(config)
-
-    app.teardown_appcontext(database.close_db)
+        app.teardown_appcontext(database.close_db)
     with app.app_context():
         database.init_db()
 

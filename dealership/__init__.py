@@ -7,7 +7,7 @@ from flask import Flask, jsonify
 
 from dealership.data import database
 from dealership.errors import ApiError
-from dealership.routes import auth
+from dealership.routes import auth, cars
 from dealership.services import auth_service
 
 
@@ -28,6 +28,7 @@ def create_app(config=None):
         return jsonify({"status": "ok"})
 
     app.register_blueprint(auth.bp)
+    app.register_blueprint(cars.bp)
 
     @app.errorhandler(ApiError)
     def handle_api_error(error):

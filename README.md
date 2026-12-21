@@ -26,3 +26,7 @@ Set `SECRET_KEY` (at least 32 characters) to keep logins valid across restarts.
 Send the token as `Authorization: Bearer <token>`.
 
 Create a manager: `flask --app app create-manager boss@example.com`
+
+## Cars
+`GET /cars` lists all cars. `POST /cars` (manager only) takes
+`{"make": "Volvo", "model": "V60", "year": 2022, "price": 300000}`.

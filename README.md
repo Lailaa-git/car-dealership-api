@@ -1,4 +1,4 @@
-# Car Dealership Backend
+# Car Dealership
 REST API where customers can reserve cars and a manager can manage the inventory and approve each reservation. This is based on the PRO2002 sample skeleton. 
 ## Run locally
 python -m venv .venv
@@ -36,7 +36,7 @@ Only available cars can be reserved, and a customer can have one active reservat
 
 ## Example
 curl -X POST http://127.0.0.1:5000/auth/login -H "Content-Type: application/json" \
-      -d '{"email": "boss@example.com", "password": "password123"}'
+ -d '{"email": "me@example.com", "passord": "thisismy"}'
 
 ## Architecture
 routes (HTTP) -> services (business rules) -> repositories (SQL).

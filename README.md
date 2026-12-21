@@ -17,26 +17,26 @@ Create a manager in the running container (second terminal):
 docker exec -it dealership flask --app app create-manager boss@example.com
 
 ## Configuration
-Set `SECRET_KEY` (at least 32 characters) to keep logins valid across restarts.
+Set SECRET_KEY (at least 32 characters) to keep logins valid across restarts.
 
 ## Authentication
-`POST /auth/register` and `POST /auth/login` take `{"email": "...", "password": "..."}`.
-Send the token as `Authorization: Bearer <token>`.
-Create a manager: `flask --app app create-manager boss@example.com`
+POST /auth/register and `POST /auth/login take {"email": "...", "password": "..."}.
+Send the token as Authorization: Bearer <token>.
+Create a manager: flask --app app create-manager boss@example.com
 
 ## Cars
-`GET /cars` lists all cars. `POST /cars` (manager only) takes
-`{"make": "Volvo", "model": "V60", "year": 2022, "price": 300000}`.
+GET /cars` lists all cars. POST /cars` (manager only) takes
+{"make": "Volvo", "model": "V60", "year": 2022, "price": 300000}.
 
 ## Reservations
-- `POST /reservations` (customer): `{"car_id": 1}`
-- `GET /reservations` (manager)
-- `POST /reservations/<id>/approve` or `/reject` (manager)
+- POST /reservations` (customer): `{"car_id": 1}
+- GET /reservations` (manager)
+- POST /reservations/<id>/approve` or /reject (manager)
 Only available cars can be reserved, and a customer can have one active reservation.
 
 ## Example
 curl -X POST http://127.0.0.1:5000/auth/login -H "Content-Type: application/json" \
- -d '{"email": "me@example.com", "passord": "thisismy"}'
+ -d {"email": "me@example.com", "passord": "thisismy"}
 
 ## Architecture
 routes (HTTP) -> services (business rules) -> repositories (SQL).

@@ -1,3 +1,4 @@
 Flask>=3.1.2,<4
 gunicorn>=23,<24
 pytest>=8,<9
+PyJWT>=2.10,<3

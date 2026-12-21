@@ -17,3 +17,12 @@ Check: http://127.0.0.1:5000/health
 ## Run with Docker
     docker build -t dealership .
     docker run -p 5000:5000 dealership
+
+## Configuration
+Set `SECRET_KEY` (at least 32 characters) to keep logins valid across restarts.
+
+## Authentication
+`POST /auth/register` and `POST /auth/login` take `{"email": "...", "password": "..."}`.
+Send the token as `Authorization: Bearer <token>`.
+
+Create a manager: `flask --app app create-manager boss@example.com`

@@ -3,7 +3,6 @@ import sqlite3
 
 from flask import current_app, g
 
-
 def get_db():
     """Return one connection per application context."""
     if "db" not in g:
@@ -12,12 +11,10 @@ def get_db():
         g.db.execute("PRAGMA foreign_keys = ON")
     return g.db
 
-
 def close_db(_error=None):
     db = g.pop("db", None)
     if db is not None:
         db.close()
-
 
 def init_db():
     """Create missing tables."""

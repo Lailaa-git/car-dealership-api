@@ -36,12 +36,12 @@ Only available cars can be reserved, and a customer can have one active reservat
 
 ## Example
 curl -X POST http://127.0.0.1:5000/auth/login -H "Content-Type: application/json" \
- -d {"email": "me@example.com", "passord": "thisismy"}
+ -d {"email": "boss@example.com", "passord": "passord123}
 
 ## Architecture
 routes (HTTP) -> services (business rules) -> repositories (SQL).
 
 ## Known limitations and future improvements
-- Reservations do not expire and cannot be cancelled by the customer.
-- Cars cannot be edited or deleted, and there is no sales process.
-- Data in the Docker container is lost when the container is removed.
+- The reservations made do not have an expire date and cannot be cancelled by the customer.
+- The cars cannot be edited or deleted, and there is no sales process.
+- The data in the Docker container is lost when the container is removed from it.
